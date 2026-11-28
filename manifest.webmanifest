@@ -1,0 +1,9 @@
+{
+  "name": "Global Money Flow Dashboard",
+  "short_name": "Money Flow",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Free end-of-day cross-asset market snapshot"
+}
