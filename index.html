@@ -7,24 +7,24 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--line:#26364d;--txt:#eef4ff;--muted:#91a2ba;--green:#37d69a;--red:#ff7185;--amber:#f5c66a;--blue:#82b6ff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#0e1727 55%,#0b1220);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{padding:22px 16px 14px;max-width:1100px;margin:auto}h1{font-size:24px;margin:0 0 4px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}
-main{max-width:1100px;margin:auto;padding:0 14px 40px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.toolbar button,.action{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-weight:600}.toolbar button.active{background:#24466b;border-color:#467db8}.action{cursor:pointer}
-.notice{background:#1c293a;border:1px solid #34445b;color:#c5d3e5;padding:10px 12px;border-radius:12px;font-size:12px;margin:12px 0}
-.section{margin:16px 0 20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 9px}.section h2{font-size:15px;margin:0}.sectionhead span{color:var(--muted);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
-.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-.name{color:#b6c5d9;font-size:11px;font-weight:650;letter-spacing:.2px}.value{font-size:19px;font-weight:750;margin:6px 0 1px;letter-spacing:-.4px}.change{font-size:12px;font-weight:700}.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--amber)}.meta{font-size:10px;color:var(--muted);margin-top:6px}
-.rowline{display:flex;justify-content:space-between;align-items:center;gap:8px}.mini{font-size:11px;color:var(--muted)}
-.table{width:100%;border-collapse:collapse}.table td,.table th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}.table td:first-child,.table th:first-child{text-align:left}.table th{color:var(--muted);font-weight:600}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto}
-.flowgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
-.bar{height:7px;border-radius:99px;background:#26364d;overflow:hidden;margin-top:7px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4a9eff,#37d69a)}
-input,select{background:#0d1726;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px}
-dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:16px;max-width:520px;width:calc(100% - 28px)}dialog::backdrop{background:#000a}.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.checks label{display:flex;gap:7px;align-items:center;color:#dce7f7;font-size:12px}
-footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:11px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#0e1727 55%,#0b1220);color:var(--txt);font:12px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:13px 12px 8px;max-width:1100px;margin:auto}h1{font-size:19px;margin:0 0 2px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:10px}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{border:1px solid var(--line);border-radius:99px;padding:3px 7px;color:var(--muted);font-size:9px}
+main{max-width:1100px;margin:auto;padding:0 10px 25px}.toolbar{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 9px}.toolbar button,.action{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:10px;font-weight:600}.toolbar button.active{background:#24466b;border-color:#467db8}.action{cursor:pointer}
+.notice{background:#1c293a;border:1px solid #34445b;color:#c5d3e5;padding:7px 9px;border-radius:8px;font-size:10px;margin:8px 0}
+.section{margin:10px 0 13px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 6px}.section h2{font-size:12px;margin:0}.sectionhead span{color:var(--muted);font-size:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:6px}
+.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:9px;padding:7px;min-width:0}
+.name{color:#b6c5d9;font-size:9px;font-weight:650;letter-spacing:.1px}.value{font-size:15px;font-weight:750;margin:3px 0 0;letter-spacing:-.3px}.change{font-size:10px;font-weight:700}.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--amber)}.meta{font-size:8px;color:var(--muted);margin-top:3px}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:6px}.mini{font-size:9px;color:var(--muted)}
+.table{width:100%;border-collapse:collapse}.table td,.table th{padding:6px 5px;border-bottom:1px solid var(--line);text-align:right;font-size:10px}.table td:first-child,.table th:first-child{text-align:left}.table th{color:var(--muted);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px;overflow:auto;font-size:10px}
+.flowgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px}
+.bar{height:5px;border-radius:99px;background:#26364d;overflow:hidden;margin-top:5px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4a9eff,#37d69a)}
+input,select{background:#0d1726;border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:5px;font-size:10px}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:12px;max-width:520px;width:calc(100% - 20px)}dialog::backdrop{background:#000a}.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.checks label{display:flex;gap:5px;align-items:center;color:#dce7f7;font-size:10px}
+footer{max-width:1100px;margin:auto;padding:0 12px 20px;color:var(--muted);font-size:9px}
 a{color:var(--blue)}.loading{color:var(--amber)}.error{color:var(--red)}
-@media(min-width:700px){header{padding-top:30px}.value{font-size:22px}}
+@media(min-width:700px){header{padding-top:18px}.value{font-size:17px}}
 </style>
 </head>
 <body>
@@ -135,15 +135,19 @@ function makeInsights(india,global){
  const sectors=(india||[]).filter(x=>!['NIFTY 50','NIFTY BANK','SENSEX'].includes(x.name));
  const secUp=sectors.filter(x=>x.change>0).length;
  document.getElementById('breadth').textContent=sectors.length?`${secUp} / ${sectors.length} sectors up`:'—';
- const risk=up>down?'Risk-on tilt':down>up?'Risk-off tilt':'Mixed signals';
+ const risk=up>down?'Equity breadth positive':down>up?'Equity breadth negative':'Mixed equity breadth';
  document.getElementById('risk').textContent=risk;
  document.getElementById('risknote').textContent=`${up} tracked indices positive · ${down} negative`;
- const best=[...(sectors||[])].sort((a,b)=>b.change-a.change)[0],worst=[...(sectors||[])].sort((a,b)=>a.change-b.change)[0];
+ const best=[...sectors].sort((a,b)=>b.change-a.change)[0],worst=[...sectors].sort((a,b)=>a.change-b.change)[0];
  let lines=[];
- if(best)lines.push(`<b>Sector leader:</b> ${best.name} (${pct(best.change)}).`);
- if(worst)lines.push(`<b>Sector laggard:</b> ${worst.name} (${pct(worst.change)}).`);
- lines.push(`<b>Equity breadth:</b> ${up} of ${all.length} tracked Indian/global indices are positive over the selected period. This is a simple count, not a market-cap-weighted flow measure.`);
- lines.push(`<b>Interpretation:</b> Price strength alone does not prove institutional inflows. Confirm with NSE FII/DII cash data, delivery activity, bond yields, dollar and commodity trends.`);
+ if(best)lines.push(`<b>Sector leader:</b> ${best.name} (${pct(best.change)}). Leadership here can indicate where equity demand is concentrated.`);
+ if(worst)lines.push(`<b>Sector laggard:</b> ${worst.name} (${pct(worst.change)}). Persistent weakness alongside broad market weakness suggests defensive positioning or de-risking.`);
+ lines.push(`<b>Breadth check:</b> ${secUp} of ${sectors.length} tracked Indian sectors are positive; ${up} of ${all.length} Indian/global indices are positive. Broad participation is stronger evidence of an equity risk-on move than a rally led by only one or two heavyweights.`);
+ lines.push(`<b>Read the rotation:</b> If banks, autos, metals and IT rise together, buying is broad. If only defensive areas such as FMCG or pharma outperform while cyclicals weaken, investors may be shifting toward resilience rather than taking broad risk.`);
+ lines.push(`<b>Cross-asset confirmation:</b> Equities rising with falling gold and stable/falling bond yields can fit a risk-on/growth view. Equities falling while gold rises and government yields fall can fit a flight-to-safety view. These are clues, not proof; gold and yields also react to real rates, inflation and central-bank expectations.`);
+ lines.push(`<b>Dollar, yields and crude:</b> A rising US dollar plus rising Treasury yields can tighten global financial conditions and pressure emerging markets. Falling yields may mean bond buying, but could reflect either easier policy expectations or fear of weaker growth. Rising crude can signal stronger demand or a supply shock—check the reason before calling it bullish.`);
+ lines.push(`<b>Actual institutional flow:</b> Price/volume changes do not reveal who bought or sold. Check the NSE FII/DII cash figures, futures positioning, market breadth and delivery data. FII selling with DII buying can leave indices resilient even when foreign money is exiting.`);
+ lines.push(`<b>Practical daily read:</b> First check Nifty direction; second check how many sectors participate; third identify leaders/laggards; fourth compare USD, US yields, gold and crude; finally verify FII/DII. Call it broad accumulation only when several of these agree over more than one session.`);
  document.getElementById('insights').innerHTML=lines.join('<br><br>');
 }
 async function refresh(){
