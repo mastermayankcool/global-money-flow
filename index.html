@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Free end-of-day global money flow dashboard">
+<title>Global Money Flow</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#19263a;--line:#26364d;--txt:#eef4ff;--muted:#91a2ba;--green:#37d69a;--red:#ff7185;--amber:#f5c66a;--blue:#82b6ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#0e1727 55%,#0b1220);color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px 16px 14px;max-width:1100px;margin:auto}h1{font-size:24px;margin:0 0 4px;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);font-size:11px}
+main{max-width:1100px;margin:auto;padding:0 14px 40px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.toolbar button,.action{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-weight:600}.toolbar button.active{background:#24466b;border-color:#467db8}.action{cursor:pointer}
+.notice{background:#1c293a;border:1px solid #34445b;color:#c5d3e5;padding:10px 12px;border-radius:12px;font-size:12px;margin:12px 0}
+.section{margin:16px 0 20px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 9px}.section h2{font-size:15px;margin:0}.sectionhead span{color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.card{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.name{color:#b6c5d9;font-size:11px;font-weight:650;letter-spacing:.2px}.value{font-size:19px;font-weight:750;margin:6px 0 1px;letter-spacing:-.4px}.change{font-size:12px;font-weight:700}.up{color:var(--green)}.down{color:var(--red)}.flat{color:var(--amber)}.meta{font-size:10px;color:var(--muted);margin-top:6px}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:8px}.mini{font-size:11px;color:var(--muted)}
+.table{width:100%;border-collapse:collapse}.table td,.table th{padding:9px 7px;border-bottom:1px solid var(--line);text-align:right;font-size:12px}.table td:first-child,.table th:first-child{text-align:left}.table th{color:var(--muted);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto}
+.flowgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.bar{height:7px;border-radius:99px;background:#26364d;overflow:hidden;margin-top:7px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4a9eff,#37d69a)}
+input,select{background:#0d1726;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:16px;max-width:520px;width:calc(100% - 28px)}dialog::backdrop{background:#000a}.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.checks label{display:flex;gap:7px;align-items:center;color:#dce7f7;font-size:12px}
+footer{max-width:1100px;margin:auto;padding:0 16px 30px;color:var(--muted);font-size:11px}
+a{color:var(--blue)}.loading{color:var(--amber)}.error{color:var(--red)}
+@media(min-width:700px){header{padding-top:30px}.value{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div><h1>Global Money Flow</h1><div class="sub">Your end-of-day cross-asset market snapshot</div></div><span class="pill" id="asof">Loading data…</span></div>
+ <div class="toolbar" style="margin-top:15px">
+  <button class="active" data-range="1d">1D</button><button data-range="5d">1W</button><button data-range="1mo">1M</button><button data-range="3mo">3M</button>
+  <button id="refresh" class="action">↻ Refresh</button><button id="customize" class="action">⚙ Customise</button>
+ </div>
+ <div class="notice" id="status">Fetching free public market data. EOD/delayed prices only; some sources may publish after their market close.</div>
+</header>
+<main>
+ <section class="section"><div class="sectionhead"><h2>🇮🇳 India — headline & sectoral indices</h2><span>Index levels · % change</span></div><div class="grid" id="india"></div></section>
+ <section class="section"><div class="sectionhead"><h2>⭐ Personal watchlist</h2><span>Selected stocks · EOD</span></div><div class="grid" id="watchlist"></div></section>
+ <section class="section"><div class="sectionhead"><h2>🌍 Global equity indices</h2><span>Major markets</span></div><div class="grid" id="global"></div></section>
+ <section class="section"><div class="sectionhead"><h2>🪙 Commodities & dollar</h2><span>Gold · silver · energy · FX</span></div><div class="grid" id="commodities"></div></section>
+ <section class="section"><div class="sectionhead"><h2>🏦 Fixed income & rates</h2><span>Yield levels are not price returns</span></div><div class="grid" id="rates"></div></section>
+ <section class="section"><div class="sectionhead"><h2>💸 Money-flow dashboard</h2><span>Market internals & cross-asset signals</span></div>
+  <div class="flowgrid" id="flows">
+   <div class="card"><div class="name">INDIA MARKET BREADTH</div><div class="value" id="breadth">—</div><div class="meta">Advancers vs decliners among tracked sectors</div></div>
+   <div class="card"><div class="name">RISK APPETITE</div><div class="value" id="risk">—</div><div class="meta" id="risknote">Based on equity, gold, crude and yields</div></div>
+   <div class="card"><div class="name">FII / DII FLOWS</div><div class="value">Source link</div><div class="meta"><a href="https://www.nseindia.com/reports/fii-dii" target="_blank" rel="noopener">NSE FII/DII activity ↗</a> · update timing varies</div></div>
+   <div class="card"><div class="name">INDIA ADVANCE / DECLINE</div><div class="value">Source link</div><div class="meta"><a href="https://www.nseindia.com/market-data/advance-decline" target="_blank" rel="noopener">NSE market breadth ↗</a></div></div>
+  </div>
+ </section>
+ <section class="section"><div class="sectionhead"><h2>🧭 What the cross-asset signals suggest</h2><span>Rule-based context, not a forecast</span></div><div class="panel" id="insights"><div class="mini">Insights will appear after data loads.</div></div></section>
+ <section class="section"><div class="sectionhead"><h2>Data health & sources</h2><span>Always check the date</span></div><div class="panel mini" id="sources">Sources are being checked…</div></section>
+</main>
+<footer>Personal research dashboard. Not for execution or investment advice. Data can be delayed, missing, revised or unavailable. Free endpoints are unofficial where noted; do not rely on this for trade execution. Values are not silently carried forward on non-trading days.</footer>
+<dialog id="settings">
+ <h2 style="margin:4px 0 2px">Customise your snapshot</h2><div class="mini">Choose the instruments shown. Your selections stay on this device.</div>
+ <div class="checks" id="checks"></div>
+ <div class="rowline"><button class="action" id="reset">Reset defaults</button><button class="action" id="save">Save selection</button><button class="action" id="close">Close</button></div>
+</dialog>
+<script>
+const YAHOO='https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/';
+const groups={
+ india:[
+  ['NIFTY 50','^NSEI'],['NIFTY BANK','^NSEBANK'],['NIFTY IT','^CNXIT'],['NIFTY AUTO','^CNXAUTO'],['NIFTY METAL','^CNXMETAL'],['NIFTY PHARMA','^CNXPHARMA'],['NIFTY FMCG','^CNXFMCG'],['NIFTY REALTY','^CNXREALTY'],['NIFTY PSU BANK','^CNXPSUBANK'],['NIFTY ENERGY','^CNXENERGY'],['NIFTY INFRA','^CNXINFRA'],['SENSEX','^BSESN']
+ ],
+ watchlist:[['INFOSYS','INFY.NS'],['HDFC BANK','HDFCBANK.NS'],['RELIANCE','RELIANCE.NS'],['INDIGO','INDIGO.NS']],
+ global:[
+  ['S&P 500','^GSPC'],['NASDAQ 100','^NDX'],['DOW JONES','^DJI'],['FTSE 100','^FTSE'],['DAX','^GDAXI'],['NIKKEI 225','^N225'],['HANG SENG','^HSI'],['KOSPI','^KS11'],['EURO STOXX 50','^STOXX50E']
+ ],
+ commodities:[
+  ['GOLD FUTURES','GC=F'],['SILVER FUTURES','SI=F'],['BRENT CRUDE','BZ=F'],['WTI CRUDE','CL=F'],['NATURAL GAS','NG=F'],['DOLLAR INDEX','DX-Y.NYB'],['USD / INR','INR=X']
+ ],
+ rates:[
+  ['US 2Y TREASURY','SNAP:UST2Y'],['US 10Y TREASURY','SNAP:UST10Y'],['US 30Y TREASURY','SNAP:UST30Y'],['US 3M TREASURY','SNAP:UST3M'],['INDIA 10Y G-SEC','^IN10YT=RR']
+ ]
+};
+const defaults=new Set(Object.values(groups).flat().map(x=>x[1]));
+let selected=new Set(JSON.parse(localStorage.getItem('gmf_selected')||'null')||[...defaults]);
+let range='1d', cache={}, health=[];
+const fmt=(v)=>v==null?'—':Number(v).toLocaleString('en-IN',{maximumFractionDigits:2});
+const pct=(v)=>v==null?'—':`${v>0?'+':''}${Number(v).toFixed(2)}%`;
+function rangePeriod(){return range==='1d'?'5d':range==='5d'?'1mo':range==='1mo'?'3mo':'1y'}
+async function yahoo(symbol){
+ const url=YAHOO+encodeURIComponent(symbol)+'?range='+rangePeriod()+'&interval=1d';
+ const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);
+ const j=await r.json(),res=j.chart?.result?.[0];if(!res)throw Error('No quote');
+ const q=res.indicators?.quote?.[0], closes=(q?.close||[]).filter(x=>x!=null);
+ if(!closes.length)throw Error('No closes');
+ const last=closes.at(-1),prev=closes.length>1?closes.at(-2):res.meta.previousClose;
+ let base=prev;
+ if(range==='5d'&&closes.length>5)base=closes.at(-6);
+ if(range==='1mo'&&closes.length>21)base=closes.at(-22);
+ if(range==='3mo'&&closes.length>63)base=closes.at(-64);
+ if(!base)base=res.meta.previousClose;
+ return {value:last,change:base?(last/base-1)*100:null,date:new Date((res.timestamp||[]).at(-1)*1000).toISOString().slice(0,10),source:'Yahoo chart (unofficial)',status:'delayed/EOD'};
+}
+async function snap(path){
+ const r=await fetch('https://snapdata.dev/api/v1/'+path);if(!r.ok)throw Error('HTTP '+r.status);return r.json()
+}
+function card(name,d){let ch=d.change,cls=ch==null?'flat':ch>0?'up':ch<0?'down':'flat';
+ return `<div class="card"><div class="name">${name}</div><div class="value">${fmt(d.value)}</div><div class="change ${cls}">${pct(ch)}</div><div class="meta">${d.date||'Date unavailable'} · ${d.status||'daily'}</div></div>`}
+async function loadYahooGroup(groupId,elId){
+ const items=groups[groupId].filter(x=>selected.has(x[1]));
+ const el=document.getElementById(elId);if(!items.length){el.innerHTML='<div class="mini">No instruments selected.</div>';return}
+ const results=await Promise.all(items.map(async ([n,s])=>{try{return [n,await yahoo(s),s,null]}catch(e){return [n,null,s,e.message]}}));
+ el.innerHTML=results.map(([n,d,s,e])=>d?card(n,d):`<div class="card"><div class="name">${n}</div><div class="value">Unavailable</div><div class="meta">${e}</div></div>`).join('');
+ results.forEach(([n,d,s,e])=>health.push({name:n,source:'Yahoo Finance chart via public CORS proxy',date:d?.date||'—',status:d?'Loaded':e}));
+ return results.filter(x=>x[1]).map(x=>({name:x[0],...x[1]}));
+}
+async function loadSnapGroup(){
+ const el=document.getElementById('commodities'),rel=document.getElementById('rates');
+ const jobs=[
+  ['crude/world/latest.json','commodities',['BRENT','WTI']],
+  ['rates/world/latest.json','rates',['UST2Y','UST10Y','UST30Y','UST3M']],
+  ['fx/world/latest.json','commodities',['USDINR']]
+ ];
+ const vals={commodities:[],rates:[]};
+ await Promise.all(jobs.map(async ([path,g,ids])=>{try{
+  const j=await snap(path);for(const id of ids){const o=j.observations?.find(x=>x.instrument===id);if(o&&o.value!=null){let name=id==='BRENT'?'BRENT CRUDE':id==='WTI'?'WTI CRUDE':id==='USDINR'?'USD / INR':id.replace('UST','US ');vals[g].push({name,value:o.value,change:o.change_pct,date:o.date,status:o.status,source:j.sources?.[0]?.name})}}
+  health.push({name:path,source:j.sources?.[0]?.name||'Snapdata',date:j.coverage?.to||'—',status:'Loaded'});
+ }catch(e){health.push({name:path,source:'Snapdata',date:'—',status:e.message})}}));
+ for(const [name,sym] of [['GOLD FUTURES','GC=F'],['SILVER FUTURES','SI=F'],['NATURAL GAS','NG=F'],['DOLLAR INDEX','DX-Y.NYB']]){
+  if(selected.has(sym)){try{vals.commodities.push({name,...await yahoo(sym)})}catch(e){health.push({name,source:'Yahoo',date:'—',status:e.message})}}
+ }
+ el.innerHTML=vals.commodities.filter(x=>selected.has(({ 'BRENT CRUDE':'BZ=F','WTI CRUDE':'CL=F','USD / INR':'INR=X','GOLD FUTURES':'GC=F','SILVER FUTURES':'SI=F','NATURAL GAS':'NG=F','DOLLAR INDEX':'DX-Y.NYB'})[x.name])).map(x=>card(x.name,x)).join('')||'<div class="mini">No selected commodity data available.</div>';
+ rel.innerHTML=vals.rates.filter(x=>selected.has('SNAP:'+x.name.replace('US ','UST'))).map(x=>card(x.name+' · %',x)).join('');
+ try{
+  if(selected.has('^IN10YT=RR')){const d=await yahoo('^IN10YT=RR');rel.innerHTML+=card('INDIA 10Y G-SEC · %',d)}
+ }catch(e){rel.innerHTML+='<div class="card"><div class="name">INDIA 10Y G-SEC</div><div class="value">Unavailable</div><div class="meta">Free quote endpoint did not return this symbol.</div></div>'}
+}
+function makeInsights(india,global){
+ const all=[...(india||[]),...(global||[])],up=all.filter(x=>x.change>0).length,down=all.filter(x=>x.change<0).length;
+ const sectors=(india||[]).filter(x=>!['NIFTY 50','NIFTY BANK','SENSEX'].includes(x.name));
+ const secUp=sectors.filter(x=>x.change>0).length;
+ document.getElementById('breadth').textContent=sectors.length?`${secUp} / ${sectors.length} sectors up`:'—';
+ const risk=up>down?'Risk-on tilt':down>up?'Risk-off tilt':'Mixed signals';
+ document.getElementById('risk').textContent=risk;
+ document.getElementById('risknote').textContent=`${up} tracked indices positive · ${down} negative`;
+ const best=[...(sectors||[])].sort((a,b)=>b.change-a.change)[0],worst=[...(sectors||[])].sort((a,b)=>a.change-b.change)[0];
+ let lines=[];
+ if(best)lines.push(`<b>Sector leader:</b> ${best.name} (${pct(best.change)}).`);
+ if(worst)lines.push(`<b>Sector laggard:</b> ${worst.name} (${pct(worst.change)}).`);
+ lines.push(`<b>Equity breadth:</b> ${up} of ${all.length} tracked Indian/global indices are positive over the selected period. This is a simple count, not a market-cap-weighted flow measure.`);
+ lines.push(`<b>Interpretation:</b> Price strength alone does not prove institutional inflows. Confirm with NSE FII/DII cash data, delivery activity, bond yields, dollar and commodity trends.`);
+ document.getElementById('insights').innerHTML=lines.join('<br><br>');
+}
+async function refresh(){
+ document.getElementById('status').textContent='Loading selected instruments…';health=[];
+ const [india,watchlist,global]=await Promise.all([loadYahooGroup('india','india'),loadYahooGroup('watchlist','watchlist'),loadYahooGroup('global','global')]);
+ await loadSnapGroup();
+ makeInsights(india,global);
+ const dates=health.map(x=>x.date).filter(x=>x&&x!=='—').sort();document.getElementById('asof').textContent=dates.length?'Latest: '+dates.at(-1):'Data unavailable';
+ document.getElementById('status').textContent='Loaded free daily/delayed sources. Check each card date and status; different markets close at different times.';
+ document.getElementById('sources').innerHTML=health.map(x=>`<div class="rowline" style="padding:5px 0;border-bottom:1px solid var(--line)"><span>${x.name} <span style="color:var(--muted)">· ${x.source}</span></span><span>${x.date} · ${x.status}</span></div>`).join('')+
+ '<p>Indian/global index and futures quotes: Yahoo Finance chart endpoint via a public CORS proxy (unofficial; may fail/change). Gold/silver use Yahoo futures proxies. Brent/WTI, US Treasury curve and USD/INR use Snapdata daily snapshots sourced from EIA, US Treasury and ECB respectively. NSE FII/DII and breadth links open the exchange source.</p>';
+}
+function renderSettings(){
+ const c=document.getElementById('checks');c.innerHTML='';
+ for(const [g,items] of Object.entries(groups)){c.innerHTML+=`<div style="grid-column:1/-1;color:var(--blue);font-weight:700;margin-top:6px">${g.toUpperCase()}</div>`;
+  for(const [name,sym] of items){const checked=selected.has(sym);c.innerHTML+=`<label><input type="checkbox" value="${sym}" ${checked?'checked':''}>${name}</label>`}
+ }
+}
+document.querySelectorAll('[data-range]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-range]').forEach(x=>x.classList.remove('active'));b.classList.add('active');range=b.dataset.range;refresh()}));
+document.getElementById('refresh').onclick=refresh;
+document.getElementById('customize').onclick=()=>{renderSettings();document.getElementById('settings').showModal()};
+document.getElementById('close').onclick=()=>document.getElementById('settings').close();
+document.getElementById('save').onclick=()=>{selected=new Set([...document.querySelectorAll('#checks input:checked')].map(x=>x.value));localStorage.setItem('gmf_selected',JSON.stringify([...selected]));document.getElementById('settings').close();refresh()};
+document.getElementById('reset').onclick=()=>{selected=new Set(defaults);renderSettings()};
+refresh();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
